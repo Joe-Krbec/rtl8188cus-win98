@@ -1,0 +1,242 @@
+[Version]
+Signature="$Chicago$"
+Class=Net
+ClassGUID={4d36e972-e325-11ce-bfc1-08002be10318}
+Provider=%Realtek%
+DriverVer=09/12/2012,1021.3.0912.2012
+
+[Manufacturer]
+%Realtek%=Realtek
+
+[Realtek]
+%W98.Desc%=RTL8192cu.ndi,USB\VID_0BDA&PID_8176
+
+[RTL8192cu.ndi]
+DriverVer=09/12/2012,1021
+AddReg=W98.reg,UsbCommon.reg,RTLWLAN.reg,Ndis5UsbRxAgg.reg,RtlSsOff.reg,11nWirelessMode.reg,TxByTimerOff.reg,Ndis5Set.reg,BandWidthSetting.reg
+CopyFiles=W98.Copy
+
+[W98.Copy]
+rtwlanu.sys,,,2
+
+[DestinationDirs]
+W98.Copy=11
+DefaultDestDir=11
+
+[SourceDisksNames]
+1="RTL8188CUS Windows 98 SE",,0
+
+[SourceDisksFiles]
+rtwlanu.sys=1
+
+[W98.reg]
+HKR,Ndi,DeviceID,0,"USB\VID_0BDA&PID_8176"
+HKR,Ndi,CardType,,"PNP"
+HKR,,DriverDesc,0,%W98.Desc%
+HKR,,DevLoader,,"*ndis"
+HKR,,DeviceVxDs,,"rtwlanu.sys"
+HKR,,EnumPropPages,0,"netdi.dll,EnumPropPages"
+HKR,NDIS,MajorNdisVersion,1,03
+HKR,NDIS,MinorNdisVersion,1,0a
+HKR,NDIS,LogDriverName,,"RTWLANU"
+HKR,Ndi\Interfaces,DefLower,,"ethernet"
+HKR,Ndi\Interfaces,LowerRange,,"ethernet"
+HKR,Ndi\Interfaces,DefUpper,,"ndis3"
+HKR,Ndi\Interfaces,UpperRange,,"ndis3"
+
+[UsbCommon.reg]
+HKR,defaults,LedCtrl,0,"1"
+HKR,,LedCtrl,0,"1"
+HKR,defaults,QoS,0,"1"
+HKR,,QoS,0,"1"
+HKR,defaults,CcxRm,0,"1"
+HKR,,CcxRm,0,"1"
+HKR,defaults,CcxOffLineDurUpLimit,0,"0"
+HKR,,CcxOffLineDurUpLimit,0,"0"
+HKR,,TimerGPIO,0,"0"
+HKR,,GPIODelay,0,"2000"
+HKR,,GPIOBack,0,"2000"
+HKR,,PDNMode,0,"0"
+HKR,,DongleSS,0,"1"
+HKR,,SSPwrLvl,0,"2"
+HKR,defaults,UsbRxAggBlockCount,0,"8"
+HKR,,UsbRxAggBlockCount,0,"8"
+HKR,defaults,UsbRxAggBlockTimeout,0,"6"
+HKR,,UsbRxAggBlockTimeout,0,"6"
+HKR,defaults,UsbRxAggPageTimeout,0,"6"
+HKR,,UsbRxAggPageTimeout,0,"6"
+HKR,defaults,UsbTxAggMode,0,"1"
+HKR,,UsbTxAggMode,0,"1"
+HKR,defaults,UsbTxAggDescNum,0,"6"
+HKR,,UsbTxAggDescNum,0,"6"
+
+[RTLWLAN.reg]
+HKR,defaults,SSID,0,"ANY"
+HKR,,SSID,0,"ANY"
+HKR,defaults,Channel,0,"1"
+HKR,,Channel,0,"1"
+HKR,Ndi\params\AntennaDivType, 	default, 	0, "1"
+HKR,Ndi\params\AntennaDivType,	ParamDesc, 	0, "Antenna Diversity Type"
+HKR,Ndi\params\AntennaDivType, 	type, 		0, "int"
+HKR,Ndi\params\AntennaDivType, 	min, 		0, "1"
+HKR,Ndi\params\AntennaDivType, 	max, 		0, "3"
+HKR,Ndi\params\AntennaDivType, 	step, 		0, "1"
+HKR,defaults,StaUapsd,0,"0"
+HKR,,StaUapsd,0,"0"
+HKR,Ndi\params\WiFiConfg,        ParamDesc,  0, "WiFi Config"
+HKR,Ndi\params\WiFiConfg,        type,       0, "enum"
+HKR,Ndi\params\WiFiConfg,        default,    0, "0"
+HKR,Ndi\params\WiFiConfg\enum,   "0",        0, "Performance"
+HKR,Ndi\params\WiFiConfg\enum,   "1",        0, "WiFi"
+HKR,defaults,WiFiConfg,0,"0"
+HKR,,WiFiConfg,0,"0"
+HKR,,WiFiConfg,,"0"
+HKR,defaults,RxReorder,0,"1"
+HKR,,RxReorder,0,"1"
+HKR,,DefaultKeyID,,"0"
+HKR,,DefaultKey0,,""
+HKR,,DefaultKey1,,""
+HKR,,DefaultKey2,,""
+HKR,,DefaultKey3,,""
+HKR,defaults,bLeisurePs,0,"2"
+HKR,,bLeisurePs,0,"2"
+HKR,defaults,bFwCtrlLPS,0,"1"
+HKR,,bFwCtrlLPS,0,"1"
+HKR,,LPSIntvl,0,"5"
+HKR,,bBTMode,0,"1"
+HKR,defaults,USBResetTxHang,0,"1"
+HKR,,USBResetTxHang,0,"1"
+HKR,,WEPinNmode,0,"0"
+HKR,,ProtocolOffloadDecision,0,"1"
+HKR,,FSSDetection,0,"1"
+HKR,defaults,UPDMEnable,0,"1"
+HKR,,UPDMEnable,0,"1"
+HKR,defaults,LinkSpeedLevel,0,"0"
+HKR,,LinkSpeedLevel,0,"0"
+HKR,defaults,AutoConnect,0,"1"
+HKR,,AutoConnect,0,"1"
+HKR,defaults,RWRetry,0,"0"
+HKR,,RWRetry,0,"0"
+HKR,defaults,MultiMode,0,"1"
+HKR,,MultiMode,0,"1"
+HKR,defaults,TxMode,0,"0"
+HKR,,TxMode,0,"0"
+HKR,defaults,PwrTblSel,0,"0"
+HKR,,PwrTblSel,0,"0"
+HKR,defaults,PwrByRate,0,"0"
+HKR,,PwrByRate,0,"0"
+HKR,defaults,PwrRaTbl1,0,"0"
+HKR,,PwrRaTbl1,0,"0"
+HKR,defaults,PwrRaTbl2,0,"0"
+HKR,,PwrRaTbl2,0,"0"
+HKR,defaults,PwrRaTbl3,0,"0"
+HKR,,PwrRaTbl3,0,"0"
+HKR,defaults,PwrRaTbl4,0,"0"
+HKR,,PwrRaTbl4,0,"0"
+HKR,defaults,PwrRaTbl5,0,"0"
+HKR,,PwrRaTbl5,0,"0"
+HKR,defaults,PwrRaTbl6,0,"0"
+HKR,,PwrRaTbl6,0,"0"
+HKR,defaults,PwrRaTbl7,0,"0"
+HKR,,PwrRaTbl7,0,"0"
+HKR,defaults,PwrRaTbl8,0,"0"
+HKR,,PwrRaTbl8,0,"0"
+HKR,defaults,PwrRaTbl9,0,"0"
+HKR,,PwrRaTbl9,0,"0"
+HKR,defaults,PwrRaTbl10,0,"0"
+HKR,,PwrRaTbl10,0,"0"
+HKR,defaults,PwrRaTbl11,0,"0"
+HKR,,PwrRaTbl11,0,"0"
+HKR,defaults,PwrRaTbl12,0,"0"
+HKR,,PwrRaTbl12,0,"0"
+HKR,defaults,PwrRaTbl13,0,"0"
+HKR,,PwrRaTbl13,0,"0"
+HKR,defaults,PwrRaTbl14,0,"0"
+HKR,,PwrRaTbl14,0,"0"
+HKR,defaults,PwrRaTbl15,0,"0"
+HKR,,PwrRaTbl15,0,"0"
+HKR,defaults,PwrRaTbl16,0,"0"
+HKR,,PwrRaTbl16,0,"0"
+HKR,defaults,GainOffsetFCCLow,0,"0"
+HKR,,GainOffsetFCCLow,0,"0"
+HKR,defaults,GainOffsetFCC,0,"0"
+HKR,,GainOffsetFCC,0,"0"
+HKR,defaults,GainOffsetFCCHigh,0,"0"
+HKR,,GainOffsetFCCHigh,0,"0"
+HKR,defaults,GainOffsetMKKLow,0,"0"
+HKR,,GainOffsetMKKLow,0,"0"
+HKR,defaults,GainOffsetMKK,0,"0"
+HKR,,GainOffsetMKK,0,"0"
+HKR,defaults,GainOffsetMKKHigh,0,"0"
+HKR,,GainOffsetMKKHigh,0,"0"
+HKR,defaults,GainOffsetETSILow,0,"0"
+HKR,,GainOffsetETSILow,0,"0"
+HKR,defaults,GainOffsetETSI,0,"0"
+HKR,,GainOffsetETSI,0,"0"
+HKR,defaults,GainOffsetETSIHigh,0,"0"
+HKR,,GainOffsetETSIHigh,0,"0"
+HKR,defaults,RxSC,0,"0"
+HKR,,RxSC,0,"0"
+HKR,defaults,TxSC,0,"0"
+HKR,,TxSC,0,"0"
+HKR,defaults,DynamicBatchEnable,0,"1"
+HKR,,DynamicBatchEnable,0,"1"
+HKR,defaults,BINumber,0,"10"
+HKR,,BINumber,0,"10"
+
+[Ndis5UsbRxAgg.reg]
+HKR,defaults,UsbRxAggMode,0,"3"
+HKR,,UsbRxAggMode,0,"3"
+HKR,defaults,UsbRxAggPageCount,0,"72"
+HKR,,UsbRxAggPageCount,0,"72"
+
+[RtlSsOff.reg]
+HKR,,EnableUsbSS,0,"0"
+
+[11nWirelessMode.reg]
+HKR,Ndi\params\WirelessMode, 		ParamDesc, 	0, %WL_MODE_STR%
+HKR,Ndi\params\WirelessMode, 		type, 		0, "enum"
+HKR,Ndi\params\WirelessMode, 		default, 	0, "8"
+HKR,Ndi\params\WirelessMode\enum, 	"2", 		0, %IEEE_802_11B_STR%
+HKR,Ndi\params\WirelessMode\enum, 	"4", 		0, %IEEE_802_11BG_STR%
+HKR,Ndi\params\WirelessMode\enum, 	"8", 		0, %IEEE_802_11BGN_STR%
+HKR,defaults,WirelessMode, 0, "8"
+HKR,,WirelessMode, 0, "8"
+
+[TxByTimerOff.reg]
+HKR,,SendPacketByTimer,0,"0"
+
+[Ndis5Set.reg]
+HKR,Ndi\params\PSPXlinkMode,			ParamDesc,  0, %PSP_XLINK_STR%
+HKR,Ndi\params\PSPXlinkMode,			type,       0, "enum"
+HKR,Ndi\params\PSPXlinkMode,			default,    0, "0"
+HKR,Ndi\params\PSPXlinkMode\enum,		"0",        0, %DISABLE_STR%
+HKR,Ndi\params\PSPXlinkMode\enum,		"1",        0, %ENABLE_STR%
+HKR,defaults,PSPXlinkMode,0,"0"
+HKR,,PSPXlinkMode,0,"0"
+HKR,,bBcnMaxErrorRegEnable,0,"0"
+HKR,defaults,InactivePs,0,"0"
+HKR,,InactivePs,0,"0"
+HKR,defaults,AggDMEnable,0,"0"
+HKR,,AggDMEnable,0,"0"
+
+[BandWidthSetting.reg]
+HKR,Ndi\params\BW40MHz,        ParamDesc,  0, "Bandwidth"
+HKR,Ndi\params\BW40MHz,        type,       0, "enum"
+HKR,Ndi\params\BW40MHz,        default,    0, "1"
+HKR,Ndi\params\BW40MHz\enum,   "0",        0, "20MHz Only"
+HKR,Ndi\params\BW40MHz\enum,   "1",        0, "20_40MHz"
+HKR,defaults,BW40MHz,0,"1"
+HKR,,BW40MHz,0,"1"
+HKR,,BW40MHz,,"1"
+
+[Strings]
+W98.Desc="Realtek RTL8188CUS WLAN USB (Win98 Backport)"
+DISABLE_STR					= "Disable"
+ENABLE_STR					= "Enable"
+IEEE_802_11BGN_STR 			= "IEEE 802.11b/g/n"
+IEEE_802_11BG_STR 			= "IEEE 802.11b/g"
+IEEE_802_11B_STR 			= "IEEE 802.11b"
+PSP_XLINK_STR				= "PSP XLink Mode"
+Realtek					= "Realtek Semiconductor Corp."
+WL_MODE_STR					= "Wireless Mode"
